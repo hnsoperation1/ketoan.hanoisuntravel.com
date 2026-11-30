@@ -31,6 +31,7 @@ import FilterPicker from '@/components/FilterPicker'
 import { SelectMenu } from '@/components/SelectMenu'
 import { useConfirmDialog } from '@/components/ConfirmDialog'
 import { ModalOverlay } from '@/components/ModalOverlay'
+import { SlideOverClose } from '@/components/SlideOverClose'
 import { SaBadge } from '@/components/SaBadge'
 import { useMenuDanAnh } from '@/components/MenuDanAnh'
 import type { Doan, HoSoWithNhanSu, TrangThaiHoSo, HoSoHopDongFile, AiExtractedFields, ImageKind, HopDongTemplate, LoaiNhanSu } from '@/types'
@@ -2318,12 +2319,14 @@ function HoSoDetailModal({
       {/* Nền mờ tách riêng (mờ dần theo `visible`) để panel chỉ trượt vào, không
           mờ theo; không đóng khi bấm ra ngoài — chỉ nút X. */}
       <div className={`absolute inset-0 bg-black/30 transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'}`} />
-      <div className="relative flex h-full max-w-full">
-        <div
-          className={`bg-white shadow-2xl w-screen max-w-5xl h-full overflow-hidden flex flex-col transition-transform duration-300 ease-out ${
-            visible ? 'translate-x-0' : 'translate-x-full'
-          }`}
-        >
+      {/* Khung ngoài trượt (không phải khung trắng bên trong — khung đó overflow-hidden sẽ cắt mất nút > ở rìa trái) */}
+      <div
+        className={`relative flex h-full max-w-full sm:max-w-[calc(100%-2rem)] transition-transform duration-300 ease-out ${
+          visible ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        <SlideOverClose onClose={onClose} />
+        <div className="bg-white shadow-2xl w-screen max-w-5xl h-full overflow-hidden flex flex-col">
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 shrink-0">
             <div>
               <h2 className="text-lg font-bold text-gray-900">

@@ -7,6 +7,7 @@ import { useTopbar } from '@/contexts/topbar'
 import { useCellSelection } from '@/hooks/useCellSelection'
 import { useResizableColumns } from '@/hooks/useResizableColumns'
 import { ModalOverlay } from '@/components/ModalOverlay'
+import { SlideOverClose } from '@/components/SlideOverClose'
 import { SelectMenu } from '@/components/SelectMenu'
 import { useNhomKhachVe } from '@/lib/danhMuc'
 
@@ -409,6 +410,7 @@ function CustomerDetailPanel({
       <div
         className={`relative h-full w-full max-w-md bg-white shadow-2xl flex flex-col transition-transform duration-200 ${visible ? 'translate-x-0' : 'translate-x-full'}`}
       >
+        <SlideOverClose onClose={close} />
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Thông tin khách hàng</p>

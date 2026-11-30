@@ -6,6 +6,7 @@ import { useTopbar } from '@/contexts/topbar'
 import { SelectMenu } from '@/components/SelectMenu'
 import { useResizableColumns } from '@/hooks/useResizableColumns'
 import { ModalOverlay } from '@/components/ModalOverlay'
+import { SlideOverClose } from '@/components/SlideOverClose'
 import { useNhomKhachVe } from '@/lib/danhMuc'
 
 const PHAT_SINH_COLS = [
@@ -81,8 +82,9 @@ function KhachDetailSlideOver({ row, onClose }: { row: KhRow; onClose: () => voi
     <ModalOverlay className="z-150 flex justify-end">
       <div className={`absolute inset-0 bg-black/30 transition-opacity duration-200 ${visible ? 'opacity-100' : 'opacity-0'}`} />
       <div
-        className={`relative h-full w-full max-w-4xl bg-white shadow-2xl flex flex-col transition-transform duration-200 ${visible ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`relative h-full w-full sm:w-[calc(100%-2rem)] max-w-4xl bg-white shadow-2xl flex flex-col transition-transform duration-200 ${visible ? 'translate-x-0' : 'translate-x-full'}`}
       >
+        <SlideOverClose onClose={close} />
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 shrink-0">
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">Chi tiết công nợ</p>
